@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire</title>
+    <style>
+#formulaire {
+  background: #273c75;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+label {
+  display: block;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 8px;
+}
+
+#email,#password {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #dcdde1;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+#email:focus,
+#password:focus {
+  border-color: #9baad5;
+  box-shadow: 0 0 5px rgba(64, 115, 158, 0.5);
+}
+#submit {
+  width: 100%;
+  padding: 10px;
+  background-color: white;
+  color: #273c75;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition:  0.3s;
+}
+
+#submit:hover {
+  background-color: #9baad5;
+}
+
+#errorMssg{
+    display: block;
+}
+
+
+    </style>
+</head>
+<body>
+    <div id="formulaire">
+         <label for="email">Email</label>
+        <input type="email" id="email"><br>
+
+        <label for="password">Password</label>
+        <input type="password" id="password"><br>
+
+        <button id="submit">Submit</button>
+        <p id="errorMssg"></p>
+
+    </div>
+
+    <script>
+        let email = document.getElementById("email");
+        let password = document.getElementById("password");
+        let submit =document.getElementById("submit");
+        let error =document.getElementById("errorMssg");
+
+
+        
+        submit.addEventListener("click",event =>{
+            if(email.value.trim()=== "" || password.value.trim()=== "" ){
+               error.textContent="Veuillez d'abord remplir les champs ";
+               error.style.color = "red";
+            }else{
+                error.textContent = "";
+                alert('Formulaire envoyé avec succès !');
+            }
+        })
+
+    </script>
+</body>
+</html>

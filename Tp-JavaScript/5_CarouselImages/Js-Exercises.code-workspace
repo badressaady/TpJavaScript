@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../../Downloads/html-css-js/javasript-course"
+		},
+		{
+			"path": "../../js-bro-code-course"
+		},
+		{
+			"path": "../../../Downloads/html-css-js/microsoft"
+		},
+		{
+			"path": "../../tp-js"
+		},
+		{
+			"path": "../../../Downloads/QcmExercise-main"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Js-Exercises"
+	}
+}
