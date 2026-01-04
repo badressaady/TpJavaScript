@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="email" placeholder="Entrez votre email">
+    <button onclick="verifierEmail()">Verifier</button>
+    <p id="resultat"></p>
+
+<script>
+    function verifierEmail() {
+    let email = document.getElementById("email").value;
+    let regex = /^[a-zA-Z0-9]+@[a-zA-Z0-9]+\.[a-zA-Z]+$/;
+
+    if (regex.test(email)) {
+        document.getElementById("resultat").innerText = "Email valide";
+    } else {
+        document.getElementById("resultat").innerText = "Email invalide";
+    }
+}
+
+</script>
+
+    
+</body>
+</html>

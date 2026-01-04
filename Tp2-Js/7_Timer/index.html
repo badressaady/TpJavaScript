@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+    <style>
+     h1 {
+      color: #2f3640;
+      margin-bottom: 20px;
+    }
+     #display {
+      font-size: 48px;
+      font-weight: bold;
+      color: #273c75;
+      background: white;
+      border: 2px solid #dcdde1;
+      padding: 15px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      width: 280px;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    button {
+      background-color: #40739e;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #start{
+        background-color: rgb(21, 199, 21);
+    }
+    #stop{
+        background-color: red;
+    }
+   
+
+
+    </style>
+</head>
+<body>
+    <div id="timer">
+        <h1>Timer</h1>
+        <div id="display">00:00:00:00</div>
+    </div>
+    <div id="buttons">
+        <button id="start" onclick="start()">Start</button>
+        <button id="stop" onclick="stop()">Stop</button>
+        <button id="reset" onclick="reset()">Reset</button>
+    </div>
+    <script>
+        const display =document.getElementById("display");
+        let timer=0;
+        let startTime=0;
+        let elapsedTime=0;
+        let isRunning=false;
+
+        function start(){
+            if(!isRunning){
+                startTime = Date.now() - elapsedTime;
+                timer=setInterval(update,10);
+                isRunning=true;
+            }           
+        }
+        function stop(){
+            clearInterval(timer);
+            isRunning=false;
+        }
+        function reset(){
+            clearInterval(timer);
+            elapsedTime=0;
+            isRunning=false;
+            display.textContent="00:00:00:00";
+
+        }
+        function update(){
+            const currentTime= Date.now() ;
+            elapsedTime=currentTime-startTime;
+
+            let hours = Math.floor(elapsedTime/(1000*60*60));  
+            let minutes = Math.floor(elapsedTime/(1000*60)%60);
+            let seconds = Math.floor(elapsedTime/1000%60);
+            let milleseconds = Math.floor(elapsedTime%1000/10);
+
+            hours=String(hours).padStart(2,"0");
+            minutes=String(minutes).padStart(2,"0");
+            seconds=String(seconds).padStart(2,"0");
+            milleseconds=String(milleseconds).padStart(2,"0");
+
+            display.textContent=`${hours}:${minutes}:${seconds}:${milleseconds}`;
+        }
+    </script>
+    
+</body>
+</html>

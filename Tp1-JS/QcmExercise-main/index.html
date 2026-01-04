@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="En">
+<head>
+<meta charset="UTF-8">
+<title>QCM</title>
+<style>
+.correct{
+    color:green;
+    text-decoration:underline;
+}
+.incorrect{
+    color:red;
+}
+</style>
+</head>
+<body>
+
+<h2>QCM HTML & JavaScript</h2>
+
+<form id="qcm"></form>
+
+<button onclick="initQCM()">Initialiser</button>
+<button onclick="showCorrection()">Afficher QCM</button>
+<button onclick="showResult()">Afficher Résultat</button>
+
+<script>
+const qcm = [
+ {q:"HTML est un langage de programmation ?", type:"simple", answers:["Oui","Non"], correct:["Non"]},
+ {q:"JavaScript est le seul langage du web ?", type:"simple", answers:["Oui","Non"], correct:["Non"]},
+ {q:"JavaScript est utilisé pour :", type:"multiple", answers:["Web","Mobile","Système"], correct:["Web","Mobile"]},
+ {q:"Langages non utilisés en web :", type:"multiple", answers:["C","Kotlin","CSS"], correct:["C","Kotlin"]},
+ {q:"Langages mobiles :", type:"multiple", answers:["Java","Swift","HTML"], correct:["Java","Swift"]}
+];
+
+function initQCM(){
+let f=document.getElementById("qcm");
+f.innerHTML="";
+qcm.forEach((obj,i)=>{
+f.innerHTML+=`<p>${i+1}- ${obj.q}</p>`;
+obj.answers.forEach(a=>{
+f.innerHTML+=`<label><input type="${obj.type=="simple"?"radio":"checkbox"}" name="q${i}" value="${a}">${a}</label>`;
+});
+});
+}
+
+function showCorrection(){
+let w=window.open("","","width=400,height=400");
+qcm.forEach((object,i)=>{ 
+w.document.write(`<p>${i+1}- ${object.q}<br><span class="correct">${object.correct.join(", ")}</span></p>`);
+});
+}
+
+function showResult(){
+let w=window.open("","","width=350,height=350");
+let score=0;
+qcm.forEach((o,i)=>{
+let checked=[...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(e=>e.value);
+let ok=checked.length===o.correct.length && o.correct.every(v=>checked.includes(v));
+w.document.write(`<p>Question ${i+1} ${ok?"correcte":"incorrecte"}</p>`);
+if(ok) score++;
+});
+w.document.write(`<h3>Score : ${score}/5</h3>`);
+}
+
+initQCM();
+</script>
+
+</body>
+</html>

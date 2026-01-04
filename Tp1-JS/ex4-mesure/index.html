@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Entrer le premier temps :</h3>
+    Heure(s) <input type="number" id="h1">
+    Minute(s) <input type="number" id="m1">
+    Seconde(s) <input type="number" id="s1">
+
+    <h3>Entrer le deuxième temps :</h3>
+    Heure(s) <input type="number" id="h2">
+    Minute(s) <input type="number" id="m2">
+    Seconde(s) <input type="number" id="s2">
+
+    <h3>Entrer le troisième temps :</h3>
+    Heure(s) <input type="number" id="h3">
+    Minute(s) <input type="number" id="m3">
+    Seconde(s) <input type="number" id="s3">
+
+    <h3>Total des trois temps :</h3>
+    Jour(s) <input type="text" id="j" readonly>
+    Heure(s) <input type="text" id="h" readonly>
+    Minute(s) <input type="text" id="m" readonly>
+    Seconde(s) <input type="text" id="s" readonly>
+
+    <br><br>
+    <button onclick="somme()">Somme</button>
+    <button onclick="effacer()">Effacer</button>
+
+    <script>
+        function somme() {
+    let t1 = Number(h1.value)*3600 + Number(m1.value)*60 + Number(s1.value);
+    let t2 = Number(h2.value)*3600 + Number(m2.value)*60 + Number(s2.value);
+    let t3 = Number(h3.value)*3600 + Number(m3.value)*60 + Number(s3.value);
+
+    let total = t1 + t2 + t3;
+
+    let jours = Math.floor(total / 86400);
+    total %= 86400;
+
+    let heures = Math.floor(total / 3600);
+    total %= 3600;
+
+    let minutes = Math.floor(total / 60);
+    let secondes = total % 60;
+
+    j.value = jours;
+    h.value = heures;
+    m.value = minutes;
+    s.value = secondes;
+    }
+
+    function effacer() {
+        document.querySelectorAll("input").forEach(i => i.value = "");
+    }
+
+    </script>
+</body>
+</html>
